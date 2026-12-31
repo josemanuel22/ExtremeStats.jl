@@ -45,19 +45,18 @@ function meanexcess(xs::AbstractVector, ks::AbstractVector{Int})
 end
 
 """
-    hillestimator(data, k)
+    hillestimator(xs, k)
 
-Return the Hill estimator of the tail index for the data `xs` using the top `k` largest values.
+Estimate the extreme value index of a heavy-tailed distribution using the
+`k` largest observations and the next largest observation as threshold.
+The observations must be finite, and the threshold must be strictly positive.
+Requires `1 <= k < length(xs)`. For Pareto tails with exponent α,
+the estimated index is 1/α.
 """
-function hillestimator(xs::AbstractVector, k::Int)
-    sorted_xs = sort(xs, rev=true)
-
-    if k >= length(sorted_xs)
-        error("k must be smaller than the number of data points")
-    end
-
-    sum_log_ratios = sum(log(sorted_xs[i]) - log(sorted_xs[k+1]) for i in 1:k)
-    hill_estimate = sum_log_ratios / k
-
-    return hill_estimate
+function hillestimator(xs::AbstractVector{<:Real}, k::Int)
+  1 <= k < length(xs) || throw(ArgumentError("k must be between 1 and length(xs)-1"))
+  all(isfinite, xs) || throw(ArgumentError("observations must be finite"))
+  ys = sort(xs, rev=true)
+  ys[k + 1] > 0 || throw(ArgumentError("threshold must be positive"))
+  sum(log(ys[i]) - log(ys[k + 1]) for i in 1:k) / k
 end
