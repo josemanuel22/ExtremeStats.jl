@@ -13,7 +13,7 @@ visualtests = !isCI || (isCI && islinux)
 datadir = joinpath(@__DIR__, "data")
 
 # list of tests
-testfiles = ["maxima.jl", "fitting.jl", "plotting.jl"]
+testfiles = ["maxima.jl", "fitting.jl", "plotting.jl", "hillestimator.jl"]
 
 @testset "ExtremeStats.jl" begin
   for testfile in testfiles
