@@ -19,6 +19,7 @@ datadir = joinpath(@__DIR__,"data")
 testfiles = [
   "maxima.jl",
   "fitting.jl",
+  "hillestimator.jl",
   "plotrecipes.jl"
 ]
 
